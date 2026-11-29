@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { UserRound, Menu, X, Sparkles } from "lucide-react";
+import { UserRound, Menu, MessageSquareHeart, X, Sparkles } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { navItems } from "@/lib/site";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from './theme-toggle';
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -22,9 +22,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
           }
         }}
       >
-        <div className="container-site flex h-18 items-center justify-between gap-3 lg:gap-5">
-          <Link to="/" className="brand" onClick={() => setOpen(false)}>
-            <span className="brand-icon">
+        <div className="container-site flex h-18 items-center justify-between gap-2 sm:gap-3 xl:gap-5">
+          <Link
+            to="/"
+            className="brand shrink-0 max-[359px]:text-base"
+            onClick={() => setOpen(false)}
+          >
+            <span className="brand-icon max-[359px]:mr-1.5 max-[359px]:size-7">
               <Sparkles size={20} />
             </span>
             Therapy<span className="text-accent">AI</span>
@@ -41,24 +45,38 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Button asChild variant="soft" className="ml-auto hidden h-11 lg:inline-flex">
-            <Link to="/journal">
-              <UserRound aria-hidden="true" /> Мой профиль
-            </Link>
-          </Button>
-          <ThemeToggle />
-          <Button
-            ref={menuButton}
-            className="size-11 lg:hidden"
-            variant="ghost"
-            size="icon"
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? <X /> : <Menu />}
-          </Button>
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+            <Button
+              asChild
+              variant="soft"
+              className="h-11 gap-1.5 border-accent/50 bg-secondary px-2.5 font-semibold xl:px-4"
+            >
+              <Link to="/feedback" aria-label="Оставить отзыв" onClick={() => setOpen(false)}>
+                <MessageSquareHeart aria-hidden="true" className="max-[359px]:hidden" />
+                <span className="xl:hidden">Отзыв</span>
+                <span className="hidden xl:inline">Обратная связь</span>
+              </Link>
+            </Button>
+            <Button asChild variant="soft" className="hidden h-11 px-3 lg:inline-flex xl:px-4">
+              <Link to="/journal" aria-label="Мой профиль">
+                <UserRound aria-hidden="true" />
+                <span className="hidden xl:inline">Мой профиль</span>
+              </Link>
+            </Button>
+            <ThemeToggle />
+            <Button
+              ref={menuButton}
+              className="size-11 lg:hidden"
+              variant="ghost"
+              size="icon"
+              aria-label={open ? "Закрыть меню" : "Открыть меню"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <X /> : <Menu />}
+            </Button>
+          </div>
         </div>
         <nav
           id="mobile-navigation"
