@@ -47,6 +47,36 @@ export type Database = {
         }
         Relationships: []
       }
+      food_entries: {
+        Row: {
+          created_at: string
+          entry_date: string
+          entry_time: string | null
+          id: string
+          meal: string
+          note: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          entry_date: string
+          entry_time?: string | null
+          id?: string
+          meal?: string
+          note: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          entry_date?: string
+          entry_time?: string | null
+          id?: string
+          meal?: string
+          note?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_data: string | null
@@ -62,6 +92,30 @@ export type Database = {
           avatar_data?: string | null
           display_name?: string
           id?: string
+        }
+        Relationships: []
+      }
+      sleep_entries: {
+        Row: {
+          created_at: string
+          duration_minutes: number
+          entry_date: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          duration_minutes: number
+          entry_date: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          duration_minutes?: number
+          entry_date?: string
+          id?: string
+          user_id?: string
         }
         Relationships: []
       }

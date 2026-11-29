@@ -7,10 +7,12 @@ import { AuthPanel } from "@/components/auth-panel";
 import { MyConsultations } from "@/components/my-consultations";
 import { AccountProfile } from "@/components/account-profile";
 import { JournalEditor } from "@/components/journal-editor";
+import { FoodJournal, SleepJournal } from '@/components/daily-journal';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 export const Route = createFileRoute("/journal")({
   head: () =>
-    pageHead("Личный кабинет", "Профиль TherapyAI, личный дневник и заявки на консультацию."),
+    pageHead("Личный кабинет", "Профиль TherapyAI, личный дневник эмоций, сна и питания и заявки на консультацию."),
   validateSearch: (search): { next?: "consultation"; specialist?: string } => {
     if (search["next"] !== "consultation") return {};
     const specialist = findPsychologist(search["specialist"]);
@@ -48,11 +50,18 @@ function Journal() {
                   aria-labelledby="journal-heading"
                 >
                   <h2 id="journal-heading" className="section-title mb-6">
-                    Дневник эмоций
+                    Личный дневник
                   </h2>
-                  <Suspense fallback={<p role="status">Загружаем записи…</p>}>
-                    <JournalEditor />
-                  </Suspense>
+                  <Tabs defaultValue="emotions">
+                    <TabsList className="mb-6 grid h-11 w-full max-w-sm grid-cols-3" aria-label="Разделы личного дневника">
+                      <TabsTrigger value="emotions">Эмоции</TabsTrigger>
+                      <TabsTrigger value="sleep">Сон</TabsTrigger>
+                      <TabsTrigger value="food">Питание</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="emotions"><Suspense fallback={<p role="status">Загружаем записи…</p>}><JournalEditor /></Suspense></TabsContent>
+                    <TabsContent value="sleep"><Suspense fallback={<p role="status">Загружаем сон…</p>}><SleepJournal userId={user.id} /></Suspense></TabsContent>
+                    <TabsContent value="food"><Suspense fallback={<p role="status">Загружаем питание…</p>}><FoodJournal userId={user.id} /></Suspense></TabsContent>
+                  </Tabs>
                 </section>
                 <MyConsultations userId={user.id} />
               </div>

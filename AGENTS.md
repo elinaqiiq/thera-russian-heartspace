@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
+- Apply the browser theme through a synchronous root-head script and semantic CSS tokens; hydrate controls afterwards to avoid a wrong-theme first paint.
+- Keep sleep and food journals in separate owner-only tables accessed through authenticated server functions with private no-store; never add them to registry exports or AI context.
 - Keep public content in separate TanStack leaf routes and shared navigation in the root shell so each page has its own URL and metadata.
 - Embed the existing hosted conversation in an iframe with a permanent external fallback link; do not proxy conversations or copy them into booking data.
 - Keep service availability in a shared browser-safe module; booking stays unavailable until confirmed specialist data and a real submission destination exist.

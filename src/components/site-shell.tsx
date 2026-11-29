@@ -3,6 +3,7 @@ import { UserRound, Menu, X, Sparkles } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { navItems } from "@/lib/site";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from './theme-toggle';
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -45,6 +46,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <UserRound aria-hidden="true" /> Мой профиль
             </Link>
           </Button>
+          <ThemeToggle />
           <Button
             ref={menuButton}
             className="size-11 lg:hidden"

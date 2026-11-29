@@ -29,6 +29,20 @@
       "when": 1795629374523,
       "tag": "0003_site_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795945902485,
+      "tag": "0004_private_sleep_and_food_journals",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795946108958,
+      "tag": "0005_revoke_anonymous_journal_grants",
+      "breakpoints": true
     }
   ]
 }
