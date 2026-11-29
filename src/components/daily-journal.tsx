@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { getSleep, getFood, saveSleep, saveFood, deleteSleep, deleteFood } from '@/lib/daily-journal.functions';
 import { displayDate, localDate, sleepMinutes, sleepInputSchema, foodInputSchema } from '@/lib/daily-journal';
 
-function HistoryItem({ date, details, busy, onEdit, onDelete }: { date: string; details: ReactNode; busy: boolean; onEdit: () => void; onDelete: () => Promise<void> }) {
+function HistoryItem({ date, details, busy, onEdit, onDelete }: { date: string; details: ReactNode; busy: boolean; onEdit: () => void; onDelete: () => Promise<boolean> }) {
   const [confirm, setConfirm] = useState(false);
   return <article className="soft-card p-5">
     <div className="flex items-start justify-between gap-3">
@@ -17,7 +17,7 @@ function HistoryItem({ date, details, busy, onEdit, onDelete }: { date: string; 
       </div>
     </div>
     <div className="mt-3 break-words text-sm leading-7">{details}</div>
-    {confirm && <div className="mt-4 flex flex-wrap items-center gap-2"><span className="text-sm">Удалить навсегда?</span><Button type="button" size="sm" variant="destructive" disabled={busy} onClick={() => { void onDelete().then(() => setConfirm(false)); }}>Удалить</Button><Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => setConfirm(false)}>Отмена</Button></div>}
+    {confirm && <div className="mt-4 flex flex-wrap items-center gap-2"><span className="text-sm">Удалить навсегда?</span><Button type="button" size="sm" variant="destructive" disabled={busy} onClick={() => { void onDelete().then((deleted) => { if (deleted) setConfirm(false); }); }}>Удалить</Button><Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => setConfirm(false)}>Отмена</Button></div>}
   </article>;
 }
 function Layout({ form, history, status, next }: { form: ReactNode; history: ReactNode; status: string; next: ReactNode }) {
@@ -45,8 +45,8 @@ export function SleepJournal({ userId }: { userId: string }) {
   }
   async function deleteOne(entryId: string) {
     setBusy(true); setStatus('');
-    try { await remove({ data: { id: entryId } }); if (id === entryId) reset(); await client.invalidateQueries({ queryKey: key }); setStatus('Запись удалена'); }
-    catch { setStatus('Не удалось удалить запись. Попробуй ещё раз.'); throw new Error('delete failed'); }
+    try { await remove({ data: { id: entryId } }); if (id === entryId) reset(); await client.invalidateQueries({ queryKey: key }); setStatus('Запись удалена'); return true; }
+    catch { setStatus('Не удалось удалить запись. Попробуй ещё раз.'); return false; }
     finally { setBusy(false); }
   }
   return <Layout status={status} form={<form onSubmit={submit} className="space-y-5" aria-label="Запись сна">
@@ -79,8 +79,8 @@ export function FoodJournal({ userId }: { userId: string }) {
   }
   async function deleteOne(entryId: string) {
     setBusy(true); setStatus('');
-    try { await remove({ data: { id: entryId } }); if (id === entryId) reset(); await client.invalidateQueries({ queryKey: key }); setStatus('Запись удалена'); }
-    catch { setStatus('Не удалось удалить запись. Попробуй ещё раз.'); throw new Error('delete failed'); }
+    try { await remove({ data: { id: entryId } }); if (id === entryId) reset(); await client.invalidateQueries({ queryKey: key }); setStatus('Запись удалена'); return true; }
+    catch { setStatus('Не удалось удалить запись. Попробуй ещё раз.'); return false; }
     finally { setBusy(false); }
   }
   return <Layout status={status} form={<form onSubmit={submit} className="space-y-5" aria-label="Запись питания">
